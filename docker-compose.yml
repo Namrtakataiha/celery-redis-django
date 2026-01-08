@@ -1,0 +1,28 @@
+services:
+  # Django web service
+  web:
+    build: .
+    container_name: django_app
+    ports:
+      - "8000:8000"  # Exposes port 8000 to the host machine
+    volumes:
+      - .:/app  # Mounts the current directory into the container
+    environment:
+      - DEBUG=True
+    depends_on:
+      - redis  # Makes sure Redis is started first
+
+  # Redis service (message broker for Celery)
+  redis:
+    image: redis:latest
+    container_name: redis_container
+    ports:
+      - "6379:6379"  # Exposes Redis port
+
+  # Celery worker service
+  celery:
+    build: .
+    command: celery -A myclerypro.celery worker --loglevel=info
+    container_name: celery_worker
+    depends_on:
+      - redis

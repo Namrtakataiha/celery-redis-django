@@ -1,0 +1,4 @@
+Django==3.2
+celery==5.1
+redis==4.0
+django_celery_results

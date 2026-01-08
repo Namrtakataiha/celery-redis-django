@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>result Page</h1>
+    <hr />
+    <nav>
+        <li><a href="{% url 'home'%}">Home</a> |</li>
+        <li><a href="{% url 'about'%}">About</a> |</li>
+        <li><a href="{% url 'contact'%}">Contact</a></li>
+    </nav>
+  {%if result %}
+   <h5>Task ID: {{ result.id }}</h5>
+   <h5>Task ID: {{ result.task_id }}</h5>
+   
+   <h5>Task state: {{ result.state }}</h5>
+   <h5>Task status: {{ result.status}}</h5>
+   <h5>result value: {{ result.result }}</h5>
+      
+    {% endif %}
+</body> 
+</html>
+
